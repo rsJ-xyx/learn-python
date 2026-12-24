@@ -26,3 +26,6 @@ tmp/
 /top10.json
 /top.json
 ledger.json
+
+# 本机命令包装脚本
+scripts/
