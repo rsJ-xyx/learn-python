@@ -17,6 +17,7 @@
 
 import argparse
 import logging
+import sys
 from pathlib import Path
 
 # 分类规则：改这里就能改行为，不用改代码
@@ -25,6 +26,7 @@ RULES = {
     ".txt": "docs", ".md": "docs", ".pdf": "docs", ".docx": "docs",
     ".py": "code", ".js": "code", ".html": "code", ".css": "code",
     ".zip": "archives", ".rar": "archives", ".7z": "archives",
+    ".ppt": "PPT", ".pptx": "PPT"
 }
 DEFAULT_TARGET = "others"
 
@@ -77,9 +79,8 @@ def apply_moves(moves, dry_run=True, logger=None):
         count = 0
         for src, target in moves:
             try:
-                if not target.parent.exists():
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    src.rename(target)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                src.rename(target)
             except OSError as e:
                 log.error(f"出现错误:{e}")
             else:
@@ -132,16 +133,17 @@ def main(argv=None):
 
     logging.basicConfig(
         filename="cleaner.log",
+        encoding="utf-8",
         level=logging.DEBUG if args.verbose else logging.INFO,
         format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 
     if args.command == "organize":
-        moves = plan_moves(args.files)
+        moves = plan_moves(Path(args.files))
         count = apply_moves(moves, dry_run=not args.apply)
         print(count)
         return 0
     elif args.command == "stats":
-        print(stats(args.files))
+        print(stats(Path(args.files)))
         return 0
     return 1
 
@@ -163,6 +165,9 @@ def main(argv=None):
 
 # ================================================================ 自测
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        raise SystemExit(main())
+
     import tempfile
 
     with tempfile.TemporaryDirectory() as d:
