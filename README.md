@@ -10,7 +10,7 @@
 | --- | --- |  |
 | W1 | Python 语法最小集 | 已完成 |
 | W2 | 用 Python 重写数据结构 | 已完成 |
-| W3 | 面向对象 + 标准库 | 进行中 |
+| W3 | 面向对象 + 标准库 | 已完成 |
 | W4 | Git 与工程习惯 | 未开始 |
 | W5 | 第一次调用大模型 API | 未开始 |
 | W6 | 异步与健壮性 | 未开始 |
@@ -47,12 +47,27 @@
 
 ## 运行
 
+在仓库根目录（`learn-python-2026`）下运行。各天的练习都可以直接执行：
+
 ```bash
-python day01.py
+python week01/day01.py
+python week03/day19.py
 ```
+
+day20 的文件整理器（默认 dry-run，只显示计划；加 `--apply` 才真正移动文件）：
+
+```bash
+python week03/day20.py organize "C:\Users\alin\Downloads"          # 只看计划
+python week03/day20.py organize "C:\Users\alin\Downloads" --apply  # 真正整理
+python week03/day20.py stats "C:\Users\alin\Downloads"             # 统计各后缀数量
+python week03/day20.py -v organize "C:\Users\alin\Downloads"       # 打开 DEBUG 日志（-v 放在子命令前）
+```
+
+日志默认写到当前目录的 `cleaner.log`（已被 `.gitignore` 忽略）。
 
 ## 日志
 
 - 2026-11-11 建仓，开始 W1
 - w2 完成 2026-12-14
 - 更新仓库目录 2026-12-15
+- w3 完成 2026-12-24 弄清了文件储存路径和path对象，以及命令行的基本操作
