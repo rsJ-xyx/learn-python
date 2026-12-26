@@ -24,22 +24,30 @@
 #   "8a62375 chore: 忽略 scripts 目录"
 # 返回 (hash, message) 的元组；
 # 没有空格，或 hash / message 为空时抛 ValueError。
-# TODO
 def split_oneline(line):
-    raise NotImplementedError
+    log_hash,sep,message = line.partition(" ")
+    message = message.strip()
+    if not log_hash or not message:
+        raise ValueError
+
+    return log_hash,message
 
 
 # ---------------------------------------------------------------- Q2
 # is_clean(porcelain)：传入 `git status --porcelain` 的输出字符串。
 # 没有任何改动（空串或只有空白）返回 True，否则返回 False。
-# TODO
 def is_clean(porcelain):
-    raise NotImplementedError
+    return porcelain.strip() == ""
 
 
 # ---------------------------------------------------------------- Q3（思考题，只写注释）
 # 用自己的话写：工作区、暂存区、仓库各放什么？为什么需要暂存区？
-# TODO
+"""
+工作区（working tree）：你磁盘上当前能编辑的所有文件内容（包括未跟踪文件）。
+暂存区（staging area/index）：下一次提交的候选快照，由 git add 决定。
+仓库（repository）：已经 commit 的提交历史，每次提交保存一份完整快照，之后一般不会被修改。
+下一次 commit 要包含哪些改动”的缓冲/选择区。通过 git add 挑选文件或代码块，用 git diff --staged 检查即将提交的内容，再 git commit。它让你能把一次工作拆成多个清晰提交（比如先提交功能 A，再提交功能 B），而不是把工作区当前所有内容糊成一个大提交。
+"""
 
 
 # ================================================================ 自测
