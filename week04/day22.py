@@ -6,14 +6,14 @@
 #   工作区（working tree） --git add--> 暂存区（staging area） --git commit--> 仓库（repository）
 #
 # 今日任务（在终端做，做完在 [ ] 里打 x）：
-#   [ ] git status                 看哪些文件改了、哪些已暂存
-#   [ ] git diff                   看工作区 vs 暂存区
-#   [ ] 改一行代码（比如加一条注释），再看 git diff
-#   [ ] git add week04/day22.py    把文件放进暂存区
-#   [ ] git diff --staged          看暂存区 vs 最近一次提交
-#   [ ] git commit -m "w4 d1: git 基础"
-#   [ ] git log --oneline -5       看提交历史
-#   [ ] 思考：为什么要有暂存区？直接提交不行吗？
+#   [ x] git status                 看哪些文件改了、哪些已暂存
+#   [ x] git diff                   看工作区 vs 暂存区
+#   [ x] 改一行代码（比如加一条注释），再看 git diff
+#   [ x] git add week04/day22.py    把文件放进暂存区
+#   [ x] git diff --staged          看暂存区 vs 最近一次提交
+#   [ x] git commit -m "w4 d1: git 基础"
+#   [ x] git log --oneline -5       看提交历史
+#   [ x] 思考：为什么要有暂存区？直接提交不行吗？
 #
 # 每日一题：LeetCode 26 删除有序数组中的重复项（数组）
 #
