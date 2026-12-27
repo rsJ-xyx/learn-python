@@ -2,15 +2,15 @@
 # 主题：分支、合并、冲突解决（故意制造一次冲突）
 #
 # 今日任务（在终端做，做完在 [ ] 里打 x）：
-#   [ ] git switch -c practice/conflict      新建并切换到分支
-#   [ ] 在 README.md（或任意文件）同一行改出 A 版本，提交
-#   [ ] git switch main
-#   [ ] 把同一行改成 B 版本，提交
-#   [ ] git merge practice/conflict          触发冲突
-#   [ ] 打开冲突文件，删掉 <<<<<<< / ======= / >>>>>>> 标记，保留想要的内容
-#   [ ] git add <冲突文件> && git commit -m "解决冲突"
-#   [ ] git log --oneline --graph --all      看分叉和合并
-#   [ ] git branch -d practice/conflict      删掉练习分支
+#   [x ] git switch -c practice/conflict      新建并切换到分支
+#   [x ] 在 README.md（或任意文件）同一行改出 A 版本，提交
+#   [x ] git switch main
+#   [x ] 把同一行改成 B 版本，提交
+#   [x ] git merge practice/conflict          触发冲突
+#   [x ] 打开冲突文件，删掉 <<<<<<< / ======= / >>>>>>> 标记，保留想要的内容
+#   [x ] git add <冲突文件> && git commit -m "解决冲突"
+#   [x ] git log --oneline --graph --all      看分叉和合并
+#   [x ] git branch -d practice/conflict      删掉练习分支
 #
 # 记住冲突标记长这样：
 #   <<<<<<< HEAD
@@ -20,6 +20,7 @@
 #   >>>>>>> practice/conflict
 #
 # 每日一题：LeetCode 121 买卖股票的最佳时机（数组）
+# LC121依旧双指针
 #
 #   python day23.py
 
