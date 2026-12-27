@@ -25,9 +25,8 @@
 
 # ---------------------------------------------------------------- Q1
 # has_conflict(text) -> bool：文本里是否包含冲突标记（<<<<<<< 开头的一行就够了）。
-# TODO
 def has_conflict(text):
-    raise NotImplementedError
+    return any(line.startswith("<<<<<<<") for line in text.splitlines())
 
 
 # ---------------------------------------------------------------- Q2
@@ -39,14 +38,47 @@ def has_conflict(text):
 #   冲突标记行本身删掉，其他行原样保留；返回结果用 "\n" 连接，
 #   并保持原文末尾是否带换行。
 # 提示：先 splitlines() 扫，最后 "\n".join(lines) + ("\n" if 原文以换行结尾 else "")
-# TODO
 def resolve(text, side="ours"):
-    raise NotImplementedError
+    if side not in ["ours", "theirs"]:
+        raise ValueError("side 只能是 'ours' 或 'theirs'")
 
+    end_with_newline = text.endswith("\n")
+    result = []
+    ours = []
+    theirs = []
+    state = "normal"
+
+    for line in text.splitlines():
+        if line.startswith("<<<<<<<"):
+            state = "ours"
+            ours = []
+            theirs = []
+            continue
+
+        if line.startswith("=======") and state == "ours":
+            state = "theirs"
+            continue
+
+        if line.startswith(">>>>>>>") and state == "theirs":
+            state = "normal"
+            result.extend(ours if side == "ours" else theirs)
+            continue
+
+        if state == "normal":
+            result.append(line)
+        elif state == "theirs":
+            theirs.append(line)
+        else:
+            ours.append(line)
+
+    if state != "normal":
+        raise ValueError("冲突块不完整")
+
+    return "\n".join(result) + ("\n" if end_with_newline else "")
 
 # ---------------------------------------------------------------- Q3（思考题，只写注释）
 # 写一句：解决冲突时，你通常该问自己什么问题来选 ours / theirs？
-# TODO
+
 
 
 # ================================================================ 自测
@@ -75,4 +107,5 @@ if __name__ == "__main__":
         pass
 
     print("== day23 全部通过 ==")
+    print("ok")
     print("=== 收工：git add week04/day23.py && git commit -m 'w4 d2: 分支与冲突' ===")
