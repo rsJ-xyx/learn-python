@@ -107,5 +107,5 @@ if __name__ == "__main__":
         pass
 
     print("== day23 全部通过 ==")
-    print("ok")
+    print("you are ok")
     print("=== 收工：git add week04/day23.py && git commit -m 'w4 d2: 分支与冲突' ===")
