@@ -11,7 +11,7 @@
 | W1 | Python 语法最小集 | 已完成 |
 | W2 | 用 Python 重写数据结构 | 已完成 |
 | W3 | 面向对象 + 标准库 | 已完成 |
-| W4 | Git 与工程习惯 | 未开始 |
+| W4 | Git 与工程习惯 | 进行中 |
 | W5 | 第一次调用大模型 API | 未开始 |
 | W6 | 异步与健壮性 | 未开始 |
 | W7 | 手写 Function Calling | 未开始 |
@@ -52,6 +52,7 @@
 ```bash
 python week01/day01.py
 python week03/day19.py
+python week04/day24.py
 ```
 
 day20 的文件整理器（默认 dry-run，只显示计划；加 `--apply` 才真正移动文件）：
@@ -64,6 +65,22 @@ python week03/day20.py -v organize "C:\Users\alin\Downloads"       # 打开 DEBU
 ```
 
 日志默认写到当前目录的 `cleaner.log`（已被 `.gitignore` 忽略）。
+
+### 示例输出
+
+运行 `stats` 统计 Downloads 目录：
+
+```bash
+python week03/day20.py stats "C:\Users\alin\Downloads"
+```
+
+```text
+{'.cpp': 1}
+```
+
+### 运行截图
+
+![运行截图](docs/screenshot.png)
 
 ## 日志
 
